@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Impédance commune · CEM LAB</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/chart.umd.min.js" defer></script>
+    <script src="assets/impedance.js" defer></script>
+    <script src="assets/simulations.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html">CEM<span>LAB</span></a>
+            <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="installation.html">Installation industrielle</a>
+            <a href="theorie.html">Théorie CEM</a>
+            <a href="capacitive.html">Diaphonie capacitive</a>
+            <a href="impedance.html" aria-current="page">Impédance commune</a>
+            <a href="comparaison.html">Comparaison</a>
+            <a href="solutions.html">Solutions CEM</a>
+            <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="wrap">
+        <header class="intro">
+            <h1>Impédance commune</h1>
+            <p>Observe la tension créée lorsque le courant perturbateur traverse le retour partagé.</p>
+        </header>
+        <section class="card"><h2>Modèle</h2>
+            <p class="equation">V<sub>parasite</sub> = R<sub>c</sub> × I<sub>c</sub> + L<sub>c</sub> × dI<sub>c</sub>/dt</p><p>La simulation démarre avec un courant sinusoïdal. À courant égal, une fréquence plus haute rend la contribution inductive plus forte.</p>
+        </section>
+        <section class="card lab">
+            <h2>Simulation</h2>
+            <p>Compare le retour partagé à trois variantes avec le même courant. La résistance baisse seule, l’inductance baisse seule, puis les deux baissent ensemble. Le bouton « Avec protections » affiche les trois courbes. Chaque paramètre concerné est réduit de 50 % dans le modèle.</p>
+            <div class="controls">
+
+        <label>
+            Résistance commune Rc (Ω)
+            <input type="number" id="resistance"
+                   value="0.5" min="0" step="0.1">
+        </label>
+
+        <label>
+            Inductance commune Lc (µH)
+            <input type="number" id="inductance"
+                   value="100" min="0" step="10">
+        </label>
+
+        <label>
+            Courant maximal Imax (A)
+            <input type="number" id="current"
+                   value="2" min="0" step="0.1">
+        </label>
+
+        <label>
+            Fréquence f (Hz)
+            <input type="number" id="frequency"
+                   value="50" min="1" step="10">
+        </label>
+
+        <label for="currentWaveform">
+            Forme du courant perturbateur
+            <select id="currentWaveform">
+                <option value="sine">Sinusoïdale</option>
+                <option value="square">Carrée à fronts finis</option>
+                <option value="pulse">Impulsionnelle, rapport cyclique fixe de 25 %</option>
+                <option value="pwm">PWM simplifiée</option>
+            </select>
+        </label>
+
+        <label for="currentRiseTime">
+            Temps de montée et de descente (ms)
+            <input type="number" id="currentRiseTime"
+                   value="0.1" min="0.01" step="0.01">
+        </label>
+
+        <label for="currentDutyCycle">
+            Rapport cyclique PWM (%)
+            <input type="number" id="currentDutyCycle"
+                   value="50" min="10" max="90" step="5">
+        </label>
+
+    </div>
+
+    
+            <button id="simulateBtn" type="button">Sans protection</button>
+            <button id="guidedComparisonBtn" type="button">Avec protections</button>
+            <details class="lab-options"><summary>Curseurs et préréglages</summary>
+<div class="demo-panel" id="demoPanel">
+        <div class="demo-heading">
+            <div>
+                <h4>Démonstration en direct</h4>
+                <p>Les curseurs relancent le calcul automatiquement.</p>
+            </div>
+            <button type="button" id="resetDemoBtn">Réinitialiser</button>
+        </div>
+
+        <label for="demoPreset">Scénario prédéfini</label>
+        <select id="demoPreset">
+            <option value="default">Valeurs de départ</option>
+            <option value="resistive">Retour surtout résistif</option>
+            <option value="inductive">Retour surtout inductif</option>
+            <option value="fastPwm">Commutation PWM rapide</option>
+        </select>
+
+        <div class="demo-sliders">
+            <label>Rc (Ω) <output id="demoResistanceValue">0.5</output>
+                <input type="range" id="demoResistance" min="0" max="5" step="0.05" value="0.5">
+            </label>
+            <label>Lc (µH) <output id="demoInductanceValue">100</output>
+                <input type="range" id="demoInductance" min="0" max="1000" step="10" value="100">
+            </label>
+            <label>Imax (A) <output id="demoCurrentValue">2</output>
+                <input type="range" id="demoCurrent" min="0" max="10" step="0.1" value="2">
+            </label>
+            <label>Fréquence (Hz) <output id="demoFrequencyValue">50</output>
+                <input type="range" id="demoFrequency" min="10" max="2000" step="10" value="50">
+            </label>
+        </div>
+    </div>
+</details>
+            <div id="results">
+        <h4>Résultats</h4>
+        <p>Tension maximale sans protection :
+            <strong id="maxVoltage">-- V</strong>
+        </p>
+        <p>
+            Tension maximale avec réduction de Rc et Lc :
+            <strong id="protectedMaxVoltage">-- V</strong>
+        </p>
+        <p>Composante résistive de référence :
+            <strong id="resistiveVoltage">-- V</strong>
+        </p>
+        <p>Composante inductive de référence :
+            <strong id="inductiveVoltage">-- V</strong>
+        </p>
+    </div>
+
+    <p id="status" role="status">En attente de simulation...</p>
+        </section>
+        <section id="courbes" class="card results">
+    <h3>Évolution des signaux électriques</h3>
+
+    <div class="chart-container" id="commonChartContainer">
+        <canvas id="commonChart"></canvas>
+    </div>
+    <button type="button" id="fullscreenChartBtn">Afficher le graphique en plein écran</button>
+</section>
+<section id="comparisonResults" class="card" hidden>
+        <h3>Résultats des trois protections</h3>
+        <p>Compare les tensions maximales indiquées dans le tableau lorsque deux courbes sont presque superposées.</p>
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Scénario</th>
+                        <th scope="col">Rc (Ω)</th>
+                        <th scope="col">Lc (µH)</th>
+                        <th scope="col">Tension maximale (V)</th>
+                        <th scope="col">Réduction (%)</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonTableBody">
+                    <tr><td colspan="5">Lancez une comparaison pour remplir le tableau.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+        <section class="card"><details class="lab-options"><summary>Interprétation des résultats</summary>
+
+
+<section id="indicators">
+    <h3>Indicateurs de perturbation CEM</h3>
+
+    <div class="indicator-grid">
+
+        <div class="indicator-card">
+            <h4>Niveau de perturbation</h4>
+            <div id="disturbanceLevel" class="level-badge">
+                En attente
+            </div>
+            <p id="disturbanceDescription">
+                Lancez une simulation pour évaluer la perturbation.
+            </p>
+        </div>
+
+        <div class="indicator-card">
+            <h4>Efficacité de la protection</h4>
+            <div id="reductionValue" class="reduction-value">
+                -- %
+            </div>
+            <p id="reductionDescription">
+                Lancez une comparaison pour mesurer la réduction.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<div id="interpretation" class="interpretation">
+
+    <h3>Analyse automatique des résultats</h3>
+
+    <div class="analysis-item">
+        <h4>1. Composante dominante</h4>
+        <p id="dominantComponent">
+            Lancez une simulation pour obtenir l'analyse.
+        </p>
+    </div>
+
+    <div class="analysis-item">
+        <h4>2. Effet de la protection CEM</h4>
+        <p id="protectionAnalysis">
+            En attente de comparaison.
+        </p>
+    </div>
+
+    <div class="analysis-item">
+        <h4>3. Interprétation physique</h4>
+        <p id="physicalInterpretation">
+            Les résultats physiques seront expliqués ici.
+        </p>
+    </div>
+
+    <div class="analysis-item">
+        <h4>4. Solutions techniques recommandées</h4>
+        <ul id="recommendations">
+            <li>Les recommandations apparaîtront après la simulation.</li>
+        </ul>
+    </div>
+
+</div>
+</details></section>
+        <section class="card"><h2>Schéma du retour partagé</h2>
+    <div class="schematic" id="commonSchematic">
+        <div class="schematic-circuits">
+            <div class="equipment perturbing-circuit">
+                <h4>Circuit perturbateur</h4>
+                <p>Variateur de vitesse</p>
+                <p>Moteur électrique</p>
+                <strong>Courant Ic(t)</strong>
+            </div>
+            <div class="schematic-coupling" aria-label="Tension parasite induite">
+                <span>Couplage par le retour partagé</span>
+                <strong>Vparasite</strong>
+            </div>
+            <div class="equipment victim">
+                <h4>Circuit victime</h4>
+                <p>Capteur industriel</p>
+                <p>Automate PLC</p>
+                <strong>Entrée perturbée</strong>
+            </div>
+        </div>
+
+        <div class="shared-return">
+            <p>Conducteur de retour partagé, parcouru par Ic(t)</p>
+            <svg viewBox="0 0 720 150" role="img" aria-labelledby="returnTitle returnDescription">
+                <title id="returnTitle">Impédance du retour commun</title>
+                <desc id="returnDescription">Le courant perturbateur traverse en série la résistance Rc et l'inductance Lc du conducteur partagé.</desc>
+                <defs>
+                    <marker id="currentArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#1769aa"></path>
+                    </marker>
+                </defs>
+                <line x1="120" y1="0" x2="120" y2="82" class="branch-wire"></line>
+                <line x1="600" y1="0" x2="600" y2="82" class="branch-wire"></line>
+                <line x1="20" y1="82" x2="205" y2="82" class="wire"></line>
+                <path d="M205 82 L220 82 L230 62 L248 102 L266 62 L284 102 L302 62 L320 102 L338 82 L355 82" class="component"></path>
+                <line x1="355" y1="82" x2="382" y2="82" class="wire"></line>
+                <path d="M382 82 C382 42 422 42 422 82 C422 42 462 42 462 82 C462 42 502 42 502 82" class="component"></path>
+                <line x1="502" y1="82" x2="700" y2="82" class="wire"></line>
+                <line x1="540" y1="35" x2="625" y2="35" class="current-arrow" marker-end="url(#currentArrow)"></line>
+                <text x="570" y="25" class="current-label">Ic(t)</text>
+                <text x="270" y="130" class="component-label">Rc = <tspan id="schematicResistance">0,5000</tspan> Ω</text>
+                <text x="420" y="130" class="component-label">Lc = <tspan id="schematicInductance">100,00</tspan> µH</text>
+            </svg>
+        </div>
+
+        <p id="schematicScenario" class="schematic-scenario" aria-live="polite">
+            Valeurs affichées pour le cas sans protection.
+        </p>
+        <p class="common-impedance">
+            Vparasite(t) = Rc × Ic(t) + Lc × dIc(t)/dt
+        </p>
+    </div>
+</section>
+    </main>
+    <footer class="wrap footer presentation" aria-label="Parcours de présentation">
+        <a class="secondary" href="capacitive.html">← Précédent</a>
+        <a class="button" href="comparaison.html">Suivant · Comparaison →</a>
+    </footer>
+</body>
+</html>

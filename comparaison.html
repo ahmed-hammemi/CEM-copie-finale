@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comparaison · CEM LAB</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html">CEM<span>LAB</span></a>
+            <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="installation.html">Installation industrielle</a>
+            <a href="theorie.html">Théorie CEM</a>
+            <a href="capacitive.html">Diaphonie capacitive</a>
+            <a href="impedance.html">Impédance commune</a>
+            <a href="comparaison.html" aria-current="page">Comparaison</a>
+            <a href="solutions.html">Solutions CEM</a>
+            <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="wrap">
+        <header class="intro">
+            <h1>Comparaison</h1>
+            <p>Les deux phénomènes peuvent perturber la même mesure par des chemins différents.</p>
+        </header>
+        <section class="card"><h2>Les deux mécanismes</h2>
+            <p>Les deux simulations comparent la tension parasite sans et avec une solution, à excitation identique. Le premier compare une baisse de 50 % de la capacité mutuelle, de la résistance d’entrée, ou des deux ensemble. Le second compare trois réductions du retour commun, avec une baisse de 50 % de la résistance, de l’inductance, ou des deux ensemble.</p>
+            <div class="table-wrap" tabindex="0" aria-label="Tableau comparatif">
+            <table>
+                <thead><tr><th scope="col">Point comparé</th><th scope="col">Diaphonie capacitive</th><th scope="col">Impédance commune</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Chemin</th><td>Capacité entre deux conducteurs</td><td>Portion de retour partagée</td></tr>
+                    <tr><th scope="row">Excitation</th><td>Variation de tension</td><td>Courant et variation du courant</td></tr>
+                    <tr><th scope="row">Paramètre à observer</th><td>Capacité mutuelle et temps de montée</td><td>Résistance, inductance et fréquence</td></tr>
+                    <tr><th scope="row">Effet simulé</th><td>Tension au niveau du circuit victime</td><td>Chute de tension au niveau du retour commun</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section class="card">
+            <h2>Résultats avant et après</h2>
+            <p>Valeurs simulées avec les réglages de départ et la même excitation avant et après chaque modification.</p>
+            <div class="table-wrap" tabindex="0" aria-label="Résultats avant et après">
+                <table>
+                    <thead><tr><th scope="col">Essai</th><th scope="col">Sans solution</th><th scope="col">Avec solution</th><th scope="col">Réduction</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Capacité mutuelle divisée par deux</th><td>8,690 V</td><td>4,542 V</td><td>47,73 %</td></tr>
+                        <tr><th scope="row">Résistance d’entrée divisée par deux</th><td>8,690 V</td><td>8,312 V</td><td>4,34 %</td></tr>
+                        <tr><th scope="row">Capacité mutuelle et résistance d’entrée divisées par deux</th><td>8,690 V</td><td>4,336 V</td><td>50,10 %</td></tr>
+                        <tr><th scope="row">Résistance commune divisée par deux</th><td>1,0020 V</td><td>0,5039 V</td><td>49,71 %</td></tr>
+                        <tr><th scope="row">Inductance commune divisée par deux</th><td>1,0020 V</td><td>1,0005 V</td><td>0,15 %</td></tr>
+                        <tr><th scope="row">Résistance et inductance communes divisées par deux</th><td>1,0020 V</td><td>0,5010 V</td><td>50 %</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap footer presentation" aria-label="Parcours de présentation">
+        <a class="secondary" href="impedance.html">← Précédent</a>
+        <a class="button" href="solutions.html">Suivant · Solutions CEM →</a>
+    </footer>
+</body>
+</html>

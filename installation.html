@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Installation industrielle · CEM LAB</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html">CEM<span>LAB</span></a>
+            <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="installation.html" aria-current="page">Installation industrielle</a>
+            <a href="theorie.html">Théorie CEM</a>
+            <a href="capacitive.html">Diaphonie capacitive</a>
+            <a href="impedance.html">Impédance commune</a>
+            <a href="comparaison.html">Comparaison</a>
+            <a href="solutions.html">Solutions CEM</a>
+            <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="wrap">
+        <header class="intro">
+            <h1>Installation industrielle</h1>
+            <p>Le variateur et le moteur constituent le circuit de puissance. Le capteur transmet sa mesure à l’automate programmable.</p>
+        </header>
+        <div class="installation-container">
+
+    <div class="installation-intro">
+        <span class="section-tag">ARCHITECTURE INDUSTRIELLE</span>
+        <h3>Vue interactive de l'installation</h3>
+        <p>Cliquez sur un équipement ou un câble pour découvrir son fonctionnement.</p>
+    </div>
+
+    <div class="schematic installation-schematic">
+        <svg viewBox="0 0 1000 560"
+             xmlns="http://www.w3.org/2000/svg"
+             role="group"
+             aria-label="Schéma interactif de l'installation industrielle">
+
+            <!-- Câble de puissance -->
+            <path d="M250 145 H650"
+                  stroke="#f59e0b" stroke-width="7"
+                  fill="none" stroke-linecap="round"/>
+
+            <path d="M250 145 H650"
+                  stroke="#f59e0b" stroke-width="2"
+                  stroke-dasharray="10 8" fill="none"/>
+
+            <!-- Câble de commande -->
+            <path d="M250 340 H650"
+                  stroke="#25d9e8" stroke-width="5"
+                  fill="none" stroke-dasharray="12 7"/>
+
+            <!-- Variateur -->
+            <g class="equipment" data-component="drive" tabindex="0" role="button">
+                <rect x="40" y="85" width="210" height="130"
+                      rx="12" fill="#173653"
+                      stroke="#25d9e8" stroke-width="3"/>
+                <text x="145" y="130" text-anchor="middle"
+                      fill="white" font-size="20" font-weight="bold">VARIATEUR</text>
+                <text x="145" y="160" text-anchor="middle"
+                      fill="#25d9e8" font-size="15">VFD</text>
+                <text x="145" y="185" text-anchor="middle"
+                      fill="#b9c9d8" font-size="12">Commande moteur</text>
+            </g>
+
+            <!-- Moteur -->
+            <g class="equipment" data-component="motor" tabindex="0" role="button">
+                <rect x="650" y="85" width="190" height="130"
+                      rx="12" fill="#173653"
+                      stroke="#25d9e8" stroke-width="3"/>
+                <text x="745" y="130" text-anchor="middle"
+                      fill="white" font-size="20" font-weight="bold">MOTEUR</text>
+                <text x="745" y="160" text-anchor="middle"
+                      fill="#25d9e8" font-size="15">Triphasé</text>
+                <text x="745" y="185" text-anchor="middle"
+                      fill="#b9c9d8" font-size="12">Charge industrielle</text>
+            </g>
+
+            <!-- Automate PLC -->
+            <g class="equipment" data-component="plc" tabindex="0" role="button">
+                <rect x="40" y="285" width="210" height="115"
+                      rx="12" fill="#173653"
+                      stroke="#25d9e8" stroke-width="3"/>
+                <text x="145" y="330" text-anchor="middle"
+                      fill="white" font-size="20" font-weight="bold">AUTOMATE</text>
+                <text x="145" y="360" text-anchor="middle"
+                      fill="#25d9e8" font-size="16">PLC</text>
+            </g>
+
+            <!-- Capteur -->
+            <g class="equipment" data-component="sensor" tabindex="0" role="button">
+                <rect x="650" y="285" width="190" height="115"
+                      rx="12" fill="#173653"
+                      stroke="#25d9e8" stroke-width="3"/>
+                <text x="745" y="330" text-anchor="middle"
+                      fill="white" font-size="20" font-weight="bold">CAPTEUR</text>
+                <text x="745" y="360" text-anchor="middle"
+                      fill="#25d9e8" font-size="15">Signal analogique</text>
+            </g>
+
+            <!-- Connexion commande -->
+            <path d="M250 340 H650"
+                  stroke="#25d9e8" stroke-width="2"
+                  fill="none"/>
+
+            <!-- Liaison commune -->
+            
+<!-- Retour commun avec impédance partagée Zc -->
+
+            <path d="M145 400 V430 H380"
+                stroke="#a78bfa"
+                stroke-width="5"
+                fill="none"/>
+
+            <path d="M620 430 H745 V400"
+                stroke="#a78bfa"
+                stroke-width="5"
+                fill="none"/>
+
+            <g class="equipment"
+                data-component="ground"
+                tabindex="0"
+                role="button">
+
+            <rect x="380" y="405"
+                 width="240" height="50"
+                 rx="8"
+                fill="#33285a"
+                stroke="#a78bfa"
+                stroke-width="3"/>
+
+            <text x="500" y="427"
+                text-anchor="middle"
+                fill="white"
+                font-size="17"
+                font-weight="bold">
+                Zc
+            </text>
+
+            <text x="500" y="445"
+                text-anchor="middle"
+                fill="#d8c8ff"
+                font-size="11">
+                IMPÉDANCE COMMUNE
+            </text>
+            </g>
+
+
+            <!-- Identification des câbles -->
+            <g class="equipment" data-component="power" tabindex="0" role="button">
+                <text x="450" y="125" text-anchor="middle"
+                      fill="#f59e0b" font-size="15" font-weight="bold">
+                    CÂBLE DE PUISSANCE
+                </text>
+            </g>
+
+            <g class="equipment" data-component="control" tabindex="0" role="button">
+                <text x="450" y="325" text-anchor="middle"
+                      fill="#25d9e8" font-size="15" font-weight="bold">
+                    CÂBLE DE COMMANDE
+                </text>
+            </g>
+
+<!-- Conducteur de protection PE -->
+
+<path d="M40 150 H20 V490 H500"
+      stroke="#55d68b"
+      stroke-width="5"
+      fill="none"/>
+
+<path d="M840 150 H900 V490 H500"
+      stroke="#55d68b"
+      stroke-width="5"
+      fill="none"/>
+
+<g class="equipment"
+   data-component="pe"
+   tabindex="0"
+   role="button">
+
+    <rect x="410" y="475"
+          width="180" height="42"
+          rx="8"
+          fill="#164b38"
+          stroke="#55d68b"
+          stroke-width="2"/>
+
+    <text x="500" y="502"
+          text-anchor="middle"
+          fill="white"
+          font-size="17"
+          font-weight="bold">
+        PE - TERRE
+    </text>
+</g>
+
+<!-- Symbole de terre -->
+
+<path d="M500 517 V530
+         M480 530 H520
+         M485 537 H515
+         M491 544 H509"
+      stroke="#55d68b"
+      stroke-width="3"
+      fill="none"/>
+
+
+        </svg>
+    </div>
+
+    <div class="component-details" id="componentDetails" aria-live="polite">
+        <h3>Explorez l'installation</h3>
+        <p>Sélectionnez un équipement pour afficher sa description et son rôle dans l'installation.</p>
+    </div>
+
+</div>
+    </main>
+    <footer class="wrap footer presentation" aria-label="Parcours de présentation">
+        <a class="secondary" href="index.html">← Précédent</a>
+        <a class="button" href="theorie.html">Suivant · Théorie CEM →</a>
+    </footer>
+    <script src="assets/installation.js"></script>
+</body>
+</html>

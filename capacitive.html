@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diaphonie capacitive · CEM LAB</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/chart.umd.min.js" defer></script>
+    <script src="assets/capacitive.js" defer></script>
+    <script src="assets/simulations.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html">CEM<span>LAB</span></a>
+            <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="installation.html">Installation industrielle</a>
+            <a href="theorie.html">Théorie CEM</a>
+            <a href="capacitive.html" aria-current="page">Diaphonie capacitive</a>
+            <a href="impedance.html">Impédance commune</a>
+            <a href="comparaison.html">Comparaison</a>
+            <a href="solutions.html">Solutions CEM</a>
+            <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="wrap">
+        <header class="intro">
+            <h1>Diaphonie capacitive</h1>
+            <p>Observe l’effet d’un changement de tension sur le circuit victime.</p>
+        </header>
+        <section class="card"><h2>Modèle</h2>
+            <p class="equation">I<sub>p</sub> = C<sub>m</sub> × dV<sub>p</sub>/dt</p><p>Le signal perturbateur alterne entre 0 V et la tension saisie. Les valeurs de départ sont <strong>1 kHz</strong>, <strong>1 nF</strong> et <strong>10 kΩ</strong>.</p>
+        </section>
+        <section class="card lab">
+
+            <h2>Simulation</h2>
+            <p>Lance le cas sans protection, puis compare une baisse de 50 % de la capacité mutuelle Cm, de la résistance d’entrée Rin, ou des deux ensemble. La tension perturbatrice et sa forme restent identiques pour les quatre cas.</p>
+
+            <div class="controls">
+
+                <div class="input-group">
+                    <label for="capacitance">
+                        Capacité mutuelle Cm (pF)
+                    </label>
+                    <input type="number" id="capacitance"
+                           value="100" min="1" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="victimCapacitance">
+                        Capacité du câble victime Cv (nF)
+                    </label>
+                    <input type="number" id="victimCapacitance"
+                           value="1" min="0.01" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="resistance">
+                        Résistance d'entrée Rin (Ω)
+                    </label>
+                    <input type="number" id="resistance"
+                           value="10000" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="frequency">
+                        Fréquence (Hz)
+                    </label>
+                    <input type="number" id="frequency"
+                           value="1000" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="voltage">
+                        Tension perturbatrice (V)
+                    </label>
+                    <input type="number" id="voltage"
+                           value="100" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="riseTime">
+                        Temps de montée (µs)
+                    </label>
+                    <input type="number" id="riseTime"
+                           value="1" min="0.1" step="0.1">
+                </div>
+
+            </div>
+
+            <details class="lab-options"><summary>Curseurs et préréglages</summary>
+<div class="demo-panel" id="capacitiveDemoPanel">
+                <div class="demo-heading">
+                    <div>
+                        <h3>Démonstration en direct</h3>
+                        <p>Les curseurs relancent la simulation automatiquement.</p>
+                    </div>
+                    <button type="button" id="resetCapacitiveDemoBtn">Réinitialiser</button>
+                </div>
+
+                <label for="capacitiveDemoPreset">Scénario prédéfini</label>
+                <select id="capacitiveDemoPreset">
+                    <option value="default">Valeurs de départ</option>
+                    <option value="lowCoupling">Couplage faible</option>
+                    <option value="longCable">Capacités de câble plus élevées</option>
+                    <option value="fastEdge">Front rapide</option>
+                </select>
+
+                <div class="demo-sliders">
+                    <label>Cm (pF) <output id="demoCapacitanceValue">100</output>
+                        <input type="range" id="demoCapacitance" min="1" max="500" step="1" value="100">
+                    </label>
+                    <label>Cv (nF) <output id="demoVictimCapacitanceValue">1</output>
+                        <input type="range" id="demoVictimCapacitance" min="0.1" max="10" step="0.1" value="1">
+                    </label>
+                    <label>Rin (Ω) <output id="demoResistanceValue">10000</output>
+                        <input type="range" id="demoResistance" min="1" max="100000" step="1" value="10000">
+                    </label>
+                    <label>Fréquence (Hz) <output id="demoFrequencyValue">1000</output>
+                        <input type="range" id="demoFrequency" min="100" max="5000" step="100" value="1000">
+                    </label>
+                    <label>Tension (V) <output id="demoVoltageValue">100</output>
+                        <input type="range" id="demoVoltage" min="10" max="500" step="10" value="100">
+                    </label>
+                    <label>Temps de montée (µs) <output id="demoRiseTimeValue">1</output>
+                        <input type="range" id="demoRiseTime" min="0.1" max="80" step="0.1" value="1">
+                    </label>
+                </div>
+            </div>
+</details>
+
+            <button id="simulateBtn">
+                Sans protection
+            </button>
+            <button type="button" id="compareCapacitiveBtn">Avec protections</button>
+
+        </section>
+        <section class="card results">
+
+            <h2>Courbes et résultats</h2>
+            
+
+            <h3>Évolution des tensions électriques</h3>
+            <div class="chart-container" id="signalChartContainer">
+                <canvas id="signalChart"></canvas>
+            </div>
+            <button type="button" id="fullscreenSignalChartBtn">Tensions en plein écran</button>
+
+            <h3>Courant parasite capacitif</h3>
+            <p id="capacitiveCurrentNote" hidden>Dans le modèle, le courant injecté dépend de Cm et de la pente de la tension perturbatrice. Les scénarios ayant le même Cm partagent donc la même courbe de courant.</p>
+            <div class="chart-container" id="currentChartContainer">
+                <canvas id="currentChart"></canvas>
+            </div>
+            <button type="button" id="fullscreenCurrentChartBtn">Courant en plein écran</button>
+
+            <div class="indicators">
+
+                <div class="indicator">
+                    <h3>Courant parasite maximal</h3>
+                    <p id="maxCurrent">--</p>
+                </div>
+
+                <div class="indicator">
+                    <h3>Tension parasite maximale sans protection</h3>
+                    <p id="maxVoltage">--</p>
+                </div>
+
+                <div class="indicator">
+                    <h3>Constante de temps</h3>
+                    <p id="timeConstant">--</p>
+                </div>
+
+            </div>
+
+            <p id="status" role="status">
+                Modifiez les paramètres puis lancez la simulation.
+            </p>
+
+        </section>
+        <section id="capacitiveComparison" class="card" hidden>
+            <h2>Résultats des trois protections</h2>
+            <div class="table-wrap" tabindex="0" aria-label="Comparaison des protections capacitives">
+                <table>
+                    <thead><tr><th scope="col">Scénario</th><th scope="col">Cm (pF)</th><th scope="col">Rin (Ω)</th><th scope="col">Tension victime maximale (V)</th><th scope="col">Réduction</th></tr></thead>
+                    <tbody id="capacitiveComparisonBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap footer presentation" aria-label="Parcours de présentation">
+        <a class="secondary" href="theorie.html">← Précédent</a>
+        <a class="button" href="impedance.html">Suivant · Impédance commune →</a>
+    </footer>
+</body>
+</html>

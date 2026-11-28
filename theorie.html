@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Théorie CEM · CEM LAB</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html">CEM<span>LAB</span></a>
+            <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="installation.html">Installation industrielle</a>
+            <a href="theorie.html" aria-current="page">Théorie CEM</a>
+            <a href="capacitive.html">Diaphonie capacitive</a>
+            <a href="impedance.html">Impédance commune</a>
+            <a href="comparaison.html">Comparaison</a>
+            <a href="solutions.html">Solutions CEM</a>
+            <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="wrap">
+        <header class="intro">
+            <h1>Théorie CEM</h1>
+            <p>La compatibilité électromagnétique consiste à faire fonctionner les équipements ensemble avec des perturbations acceptables.</p>
+        </header>
+        <div class="columns">
+        <section class="card"><h2>Diaphonie capacitive</h2>
+            <p class="equation">I<sub>p</sub> = C<sub>m</sub> × dV<sub>p</sub>/dt</p><p><var>C<sub>m</sub></var> représente la capacité entre les conducteurs. À amplitude égale, un front de tension plus court augmente le courant injecté dans le modèle.</p>
+        </section>
+        <section class="card"><h2>Impédance commune</h2>
+            <p class="equation">V<sub>parasite</sub> = R<sub>c</sub> × I<sub>c</sub> + L<sub>c</sub> × dI<sub>c</sub>/dt</p><p><var>R<sub>c</sub></var> et <var>L<sub>c</sub></var> représentent la résistance et l’inductance du retour partagé. La variation rapide du courant augmente la contribution de l’inductance.</p>
+        </section>
+        </div>
+    </main>
+    <footer class="wrap footer presentation" aria-label="Parcours de présentation">
+        <a class="secondary" href="installation.html">← Précédent</a>
+        <a class="button" href="capacitive.html">Suivant · Diaphonie capacitive →</a>
+    </footer>
+</body>
+</html>
