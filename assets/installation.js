@@ -37,8 +37,8 @@ const componentDetails = {
 
     ground: {
         title: "Impédance commune (Zc)",
-        description: "Cette portion de conducteur est partagée par deux circuits électriques.",
-        role: "Le courant perturbateur qui traverse Zc provoque une chute de tension susceptible de perturber la référence du circuit sensible."
+        description: "Le tronçon violet entre A (0 V de l’automate) et B (0 V du capteur) appartient aux deux boucles dans le modèle.",
+        role: "Le courant perturbateur traverse Zc et y crée une chute de tension. Cette chute décale la référence du circuit de commande et peut fausser la mesure du capteur."
     },
 
     pe: {

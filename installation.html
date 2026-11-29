@@ -37,180 +37,81 @@
     </div>
 
     <div class="schematic installation-schematic">
-        <svg viewBox="0 0 1000 560"
-             xmlns="http://www.w3.org/2000/svg"
-             role="group"
-             aria-label="Schéma interactif de l'installation industrielle">
+        <svg viewBox="0 0 1000 570" xmlns="http://www.w3.org/2000/svg"
+             role="group" aria-labelledby="montageTitle montageDescription" font-family="Arial, sans-serif">
+            <title id="montageTitle">CEM LAB · Installation industrielle</title>
+            <desc id="montageDescription">Schéma fonctionnel. Le variateur alimente le moteur et le capteur transmet son signal à l’automate. Le modèle de courant perturbateur traverse le retour commun Zc, entre le 0 V du capteur et celui de l’automate. Le conducteur PE est représenté séparément.</desc>
+            <defs>
+                <marker id="arrowPower" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#ffab40"/>
+                </marker>
+                <marker id="arrowSignal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#25d9e8"/>
+                </marker>
+                <marker id="arrowMeasure" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#eef4ff"/>
+                </marker>
+            </defs>
 
-            <!-- Câble de puissance -->
-            <path d="M250 145 H650"
-                  stroke="#f59e0b" stroke-width="7"
-                  fill="none" stroke-linecap="round"/>
+            <text x="500" y="32" fill="#f1f5f9" text-anchor="middle" font-size="25" font-weight="bold">CEM LAB · Installation industrielle</text>
+            <text x="500" y="55" fill="#b7c9de" text-anchor="middle" font-size="15">Schéma fonctionnel simplifié du retour commun</text>
 
-            <path d="M250 145 H650"
-                  stroke="#f59e0b" stroke-width="2"
-                  stroke-dasharray="10 8" fill="none"/>
-
-            <!-- Câble de commande -->
-            <path d="M250 340 H650"
-                  stroke="#25d9e8" stroke-width="5"
-                  fill="none" stroke-dasharray="12 7"/>
-
-            <!-- Variateur -->
-            <g class="equipment" data-component="drive" tabindex="0" role="button">
-                <rect x="40" y="85" width="210" height="130"
-                      rx="12" fill="#173653"
-                      stroke="#25d9e8" stroke-width="3"/>
-                <text x="145" y="130" text-anchor="middle"
-                      fill="white" font-size="20" font-weight="bold">VARIATEUR</text>
-                <text x="145" y="160" text-anchor="middle"
-                      fill="#25d9e8" font-size="15">VFD</text>
-                <text x="145" y="185" text-anchor="middle"
-                      fill="#b9c9d8" font-size="12">Commande moteur</text>
+            <g class="equipment" data-component="pe" tabindex="0" role="button" aria-label="PE, terre de protection">
+                <path d="M195 158 V106 H805 V158 M500 106 V124 M480 124 H520 M487 131 H513 M494 138 H506"
+                      fill="none" stroke="#55d68b" stroke-width="3" stroke-linecap="round"/>
+                <text x="500" y="92" fill="#72ed9e" text-anchor="middle" font-size="17" font-weight="bold">PE · Terre de protection</text>
             </g>
 
-            <!-- Moteur -->
-            <g class="equipment" data-component="motor" tabindex="0" role="button">
-                <rect x="650" y="85" width="190" height="130"
-                      rx="12" fill="#173653"
-                      stroke="#25d9e8" stroke-width="3"/>
-                <text x="745" y="130" text-anchor="middle"
-                      fill="white" font-size="20" font-weight="bold">MOTEUR</text>
-                <text x="745" y="160" text-anchor="middle"
-                      fill="#25d9e8" font-size="15">Triphasé</text>
-                <text x="745" y="185" text-anchor="middle"
-                      fill="#b9c9d8" font-size="12">Charge industrielle</text>
+            <g class="equipment" data-component="power" tabindex="0" role="button" aria-label="Câble de puissance">
+                <path d="M282 190 H718" fill="none" stroke="#ffab40" stroke-width="4" marker-end="url(#arrowPower)"/>
+                <text x="500" y="178" fill="#ffc072" text-anchor="middle" font-size="17" font-weight="bold">Câble de puissance</text>
+            </g>
+            <g class="equipment" data-component="drive" tabindex="0" role="button" aria-label="Variateur">
+                <rect x="108" y="158" width="174" height="64" rx="11" fill="#142840" stroke="#25d9e8" stroke-width="2"/>
+                <text x="195" y="196" fill="white" text-anchor="middle" font-size="19" font-weight="bold">VARIATEUR</text>
+            </g>
+            <g class="equipment" data-component="motor" tabindex="0" role="button" aria-label="Moteur">
+                <rect x="718" y="158" width="174" height="64" rx="11" fill="#142840" stroke="#25d9e8" stroke-width="2"/>
+                <text x="805" y="196" fill="white" text-anchor="middle" font-size="19" font-weight="bold">MOTEUR</text>
             </g>
 
-            <!-- Automate PLC -->
-            <g class="equipment" data-component="plc" tabindex="0" role="button">
-                <rect x="40" y="285" width="210" height="115"
-                      rx="12" fill="#173653"
-                      stroke="#25d9e8" stroke-width="3"/>
-                <text x="145" y="330" text-anchor="middle"
-                      fill="white" font-size="20" font-weight="bold">AUTOMATE</text>
-                <text x="145" y="360" text-anchor="middle"
-                      fill="#25d9e8" font-size="16">PLC</text>
+            <g fill="none" stroke="#ffab40" stroke-width="3" stroke-dasharray="7 5">
+                <path d="M195 306 V224" marker-end="url(#arrowPower)"/>
+                <path d="M805 223 V304" marker-end="url(#arrowPower)"/>
+                <path d="M784 270 H219" marker-end="url(#arrowPower)"/>
             </g>
+            <text x="500" y="257" fill="#ffc072" text-anchor="middle" font-size="16">Courant perturbateur en mode commun · modèle</text>
 
-            <!-- Capteur -->
-            <g class="equipment" data-component="sensor" tabindex="0" role="button">
-                <rect x="650" y="285" width="190" height="115"
-                      rx="12" fill="#173653"
-                      stroke="#25d9e8" stroke-width="3"/>
-                <text x="745" y="330" text-anchor="middle"
-                      fill="white" font-size="20" font-weight="bold">CAPTEUR</text>
-                <text x="745" y="360" text-anchor="middle"
-                      fill="#25d9e8" font-size="15">Signal analogique</text>
+            <path d="M195 306 H805" fill="none" stroke="#b994ff" stroke-width="5"/>
+            <path d="M195 306 V441 M805 306 V441" fill="none" stroke="#25d9e8" stroke-width="3"/>
+            <circle cx="195" cy="306" r="6" fill="#eef4ff"/>
+            <circle cx="805" cy="306" r="6" fill="#eef4ff"/>
+            <text x="180" y="311" fill="#eef4ff" text-anchor="end" font-size="15" font-weight="bold">A · 0 V automate</text>
+            <text x="820" y="311" fill="#eef4ff" font-size="15" font-weight="bold">B · 0 V capteur</text>
+            <g class="equipment" data-component="ground" tabindex="0" role="button" aria-label="Impédance commune Zc">
+                <rect x="444" y="285" width="112" height="42" rx="8" fill="#392167" stroke="#b994ff" stroke-width="2"/>
+                <text x="500" y="313" fill="white" text-anchor="middle" font-size="23" font-weight="bold">Z<tspan baseline-shift="sub" font-size="15">c</tspan></text>
+                <text x="500" y="349" fill="#dac4ff" text-anchor="middle" font-size="16">Retour commun aux deux circuits</text>
             </g>
+            <path d="M203 376 H797" fill="none" stroke="#eef4ff" stroke-width="2"
+                  marker-start="url(#arrowMeasure)" marker-end="url(#arrowMeasure)"/>
+            <text x="500" y="402" fill="#eef4ff" text-anchor="middle" font-size="17" font-weight="bold">Chute de tension parasite · ΔV = Rc × I + Lc × dI/dt</text>
 
-            <!-- Connexion commande -->
-            <path d="M250 340 H650"
-                  stroke="#25d9e8" stroke-width="2"
-                  fill="none"/>
-
-            <!-- Liaison commune -->
-            
-<!-- Retour commun avec impédance partagée Zc -->
-
-            <path d="M145 400 V430 H380"
-                stroke="#a78bfa"
-                stroke-width="5"
-                fill="none"/>
-
-            <path d="M620 430 H745 V400"
-                stroke="#a78bfa"
-                stroke-width="5"
-                fill="none"/>
-
-            <g class="equipment"
-                data-component="ground"
-                tabindex="0"
-                role="button">
-
-            <rect x="380" y="405"
-                 width="240" height="50"
-                 rx="8"
-                fill="#33285a"
-                stroke="#a78bfa"
-                stroke-width="3"/>
-
-            <text x="500" y="427"
-                text-anchor="middle"
-                fill="white"
-                font-size="17"
-                font-weight="bold">
-                Zc
-            </text>
-
-            <text x="500" y="445"
-                text-anchor="middle"
-                fill="#d8c8ff"
-                font-size="11">
-                IMPÉDANCE COMMUNE
-            </text>
+            <g class="equipment" data-component="control" tabindex="0" role="button" aria-label="Câble de signal analogique">
+                <path d="M718 473 H282" fill="none" stroke="#25d9e8" stroke-width="4" marker-end="url(#arrowSignal)"/>
+                <text x="500" y="463" fill="#58e9f0" text-anchor="middle" font-size="17" font-weight="bold">Signal analogique</text>
             </g>
-
-
-            <!-- Identification des câbles -->
-            <g class="equipment" data-component="power" tabindex="0" role="button">
-                <text x="450" y="125" text-anchor="middle"
-                      fill="#f59e0b" font-size="15" font-weight="bold">
-                    CÂBLE DE PUISSANCE
-                </text>
+            <g class="equipment" data-component="plc" tabindex="0" role="button" aria-label="Automate">
+                <rect x="108" y="441" width="174" height="64" rx="11" fill="#142840" stroke="#25d9e8" stroke-width="2"/>
+                <text x="195" y="479" fill="white" text-anchor="middle" font-size="19" font-weight="bold">AUTOMATE</text>
             </g>
-
-            <g class="equipment" data-component="control" tabindex="0" role="button">
-                <text x="450" y="325" text-anchor="middle"
-                      fill="#25d9e8" font-size="15" font-weight="bold">
-                    CÂBLE DE COMMANDE
-                </text>
+            <g class="equipment" data-component="sensor" tabindex="0" role="button" aria-label="Capteur">
+                <rect x="718" y="441" width="174" height="64" rx="11" fill="#142840" stroke="#25d9e8" stroke-width="2"/>
+                <text x="805" y="479" fill="white" text-anchor="middle" font-size="19" font-weight="bold">CAPTEUR</text>
             </g>
-
-<!-- Conducteur de protection PE -->
-
-<path d="M40 150 H20 V490 H500"
-      stroke="#55d68b"
-      stroke-width="5"
-      fill="none"/>
-
-<path d="M840 150 H900 V490 H500"
-      stroke="#55d68b"
-      stroke-width="5"
-      fill="none"/>
-
-<g class="equipment"
-   data-component="pe"
-   tabindex="0"
-   role="button">
-
-    <rect x="410" y="475"
-          width="180" height="42"
-          rx="8"
-          fill="#164b38"
-          stroke="#55d68b"
-          stroke-width="2"/>
-
-    <text x="500" y="502"
-          text-anchor="middle"
-          fill="white"
-          font-size="17"
-          font-weight="bold">
-        PE - TERRE
-    </text>
-</g>
-
-<!-- Symbole de terre -->
-
-<path d="M500 517 V530
-         M480 530 H520
-         M485 537 H515
-         M491 544 H509"
-      stroke="#55d68b"
-      stroke-width="3"
-      fill="none"/>
-
-
+            <rect x="108" y="522" width="784" height="38" rx="8" fill="none" stroke="#f178bf" stroke-width="2"/>
+            <path d="M127 541 H141 M141 530 V552 M147 530 V552 M147 541 H161" fill="none" stroke="#f178bf" stroke-width="2"/>
+            <text x="174" y="547" fill="#f7b0db" font-size="16">Diaphonie capacitive · proximité des câbles de puissance et de signal</text>
         </svg>
     </div>
 
